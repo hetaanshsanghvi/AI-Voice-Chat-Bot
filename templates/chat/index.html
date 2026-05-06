@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice AI Assistant</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Load static tags -->
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header glass">
+            <div class="logo">
+                <i class="fa-solid fa-robot pulse-icon"></i>
+                <h1>Nova AI</h1>
+            </div>
+            <div class="controls">
+                <select id="language-select" class="glass-select">
+                    <option value="English">🇬🇧 English</option>
+                    <option value="Hindi">🇮🇳 Hindi (हिंदी)</option>
+                    <option value="Marathi">🇮🇳 Marathi (मराठी)</option>
+                </select>
+                <button id="theme-toggle" class="icon-btn" title="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
+            </div>
+        </header>
+
+        <!-- Chat Area -->
+        <main class="chat-container">
+            <div class="chat-box" id="chat-box">
+                <!-- Welcome Message -->
+                <div class="message bot-message slide-in">
+                    <div class="avatar"><i class="fa-solid fa-robot"></i></div>
+                    <div class="message-content">
+                        <p>Hello! I'm Nova, your AI Voice Assistant. You can type or use your voice to talk to me.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Typing Indicator -->
+            <div class="typing-indicator hidden" id="typing-indicator">
+                <span></span><span></span><span></span>
+            </div>
+        </main>
+
+        <!-- Input Area -->
+        <footer class="input-area glass">
+            <button id="mic-btn" class="mic-btn" title="Hold to speak or tap to start/stop">
+                <i class="fa-solid fa-microphone"></i>
+            </button>
+            
+            <div class="input-wrapper">
+                <input type="text" id="user-input" placeholder="Type a message or use voice..." autocomplete="off">
+            </div>
+            
+            <button id="send-btn" class="send-btn">
+                <i class="fa-solid fa-paper-plane"></i>
+            </button>
+        </footer>
+    </div>
+    
+    <!-- JavaScript -->
+    <script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>
